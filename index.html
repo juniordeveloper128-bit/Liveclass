@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LiveClass Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15171c;color:#eef1f6;font:14px system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0d1528}
+button,input,select,textarea{font:inherit;color:inherit;background:#232a3a;border:1px solid #3a455e;border-radius:4px;padding:7px;margin:2px;max-width:100%}
+button{background:#2563c9;cursor:pointer}.red{background:#b3261e}
+section{background:#1b2030;border:1px solid #2c3550;border-radius:6px;padding:8px;overflow:auto;resize:vertical}
+.hide{display:none!important}.card{max-width:420px;margin:8vh auto}.card input{width:100%}.card input[type=checkbox]{width:auto}
+#studio{display:grid;gap:8px;padding:8px;grid-template-columns:240px 1fr 320px}
+canvas,video{width:100%;background:#000;aspect-ratio:16/9}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.log{max-height:160px;overflow:auto}img{width:32px;height:40px;object-fit:cover;vertical-align:middle}meter{width:100%}
+@media(max-width:900px){#studio,.two{grid-template-columns:1fr}}
+</style>
+<header><b>LiveClass Studio</b><span id="status"></span><button id="burger" aria-label="Menu">☰</button></header>
+<nav id="menu" class="hide" style="text-align:right"><button id="mCreate">CREATE CLASS</button><button id="mJoin">ENTER IN CLASS</button></nav>
+<div id="home" class="card"><h1>Teach live from your browser</h1><p>Share your screen, talk with students and keep accurate attendance. Open the menu to begin.</p></div>
+<div id="create" class="card hide"><h2>Create class</h2>
+<input id="teacher" placeholder="TEACHER’S FULL NAME" class="up"><input id="cname" placeholder="CLASS NAME" class="up"><input id="topic" placeholder="CLASS TOPIC" class="up">
+<label><input type="checkbox" id="reqId"> Require school ID</label><br><label><input type="checkbox" id="reqPhoto"> Require profile photo</label><br><button id="doCreate">SEND</button></div>
+<div id="join" class="card hide"><h2>Enter class</h2><input id="code" placeholder="Class code"><button id="check">Check code</button>
+<div id="reg" class="hide"><p id="about"></p><input id="sname" placeholder="Full name"><input id="sid" placeholder="School ID"><label id="photoL">Passport photo <input type="file" id="photo" accept="image/*"></label>
+<label><input type="checkbox" id="consent"> I understand this class may be recorded and transcribed</label><button id="doJoin">JOIN CLASS</button></div></div>
+<main id="studio" class="hide">
+<div>
+<section class="t"><b>Scenes</b><div id="scenes"></div><button id="addScene">Save preview as scene</button></section>
+<section class="t"><b>Sources</b><br><button id="screen">Screen / window / tab</button><button id="cam">Webcam</button><label><input type="checkbox" id="cursor" checked> Capture mouse cursor</label>
+<p>Image, video or PDF<input type="file" id="file" accept="image/*,video/*,.pdf"></p><button id="prev">◀ Page</button><button id="next">Page ▶</button><div id="sources"></div></section>
+<section><b id="title"></b><p id="meta"></p><button id="copy">Copy join link</button></section>
+</div>
+<div>
+<div class="two t"><div>Preview (drag to move, scroll to resize)<canvas id="pre" width="1280" height="720"></canvas></div><div>Program (live)<canvas id="pgm" width="1280" height="720"></canvas></div></div>
+<div class="t"><button id="cut">Cut to live</button><button id="fade">Fade to live</button><button id="slide">Slide to live</button><button id="full">Full screen</button></div>
+<video id="remote" class="s" autoplay playsinline></video>
+<section><b>Audio</b><br><select id="mics"></select><select id="outs"></select><button id="micOn">Start / test mic</button><button id="mute">Mute / unmute</button>
+<label><input type="checkbox" id="ns" checked> Noise suppression, echo cancel, auto gain</label><meter id="meter" max="1"></meter>
+<div class="t">Mic<input type="range" id="vMic" max="2" step=".05" value="1"> Screen/video<input type="range" id="vSys" max="2" step=".05" value="1"> Students<input type="range" id="vStu" max="2" step=".05" value="1">
+<label><input type="checkbox" id="monitor"> Monitor my mic</label></div></section>
+<section><button id="rec">Record</button><button id="pause">Pause / resume</button><button id="stop">Stop and save</button> <span id="timer"></span>
+<p><b>Live transcript</b> <button id="stt">Transcribe my speech</button><input id="find" placeholder="Search"><button id="saveT">Download</button></p><div id="script" class="log"></div></section>
+<div class="s"><button id="hand">Raise hand</button><button id="like">Like</button><button id="leave" class="red">Leave class</button></div>
+<div class="t"><label><input type="checkbox" id="allowRec"> Students may record</label><label><input type="checkbox" id="private" checked> Student private messages</label><br>
+<button id="pdf">Attendance PDF / print</button><button id="csv">Export CSV</button><button id="end" class="red">END CLASS</button></div>
+</div>
+<div>
+<section><b>Participants (<span id="count">0</span>) <span id="likes"></span></b><button id="muteAll" class="t">Mute all</button><div id="people" class="log"></div></section>
+<section><b>Chat</b><div id="chat" class="log"></div><select id="to"></select><input id="msg" placeholder="Message"><button id="sendMsg">Send</button></section>
+<section><b>AI assistant</b> (AI answers are not the teacher’s instructions)<br><select id="model"></select><div id="aiLog" class="log"></div><input id="q" placeholder="Ask about the lesson"><button id="ask">Ask</button><button id="clear">New conversation</button></section>
+<section><b>Highlights</b><input id="mark" placeholder="Title and description"><button id="addMark">Save highlight</button><div id="marks" class="log"></div>
+<b>My notes</b><textarea id="notes" rows="4" style="width:100%"></textarea><button id="saveN">Download notes and highlights</button></section>
+</div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="/static/app.js"></script>
